@@ -28,6 +28,17 @@ cannot run on a Pi. They import **no repo code at all** — only the artifacts
 `pnnx`, and this host is often training, so mutating the shared venv and
 lockfile to get them would be both unnecessary and risky.
 
+## Hand-off bundle for the AX Visio port
+
+`7-build_speciesnet_handoff.py` (gpu-server, `uv run --script`, PEP 723 because
+`speciesnet` needs Python < 3.13) packs the fine-tuned SpeciesNet classifier into
+`exports/speciesnet-axvisio/` for porting it to the QCS605. The bundle holds the
+ONNX/TorchScript exports, labels and the 2498 → 225 projection, 450 reference crops
+(real test, 2 per class) with fp32 reference logits, 225 calibration crops, and the
+tools from `speciesnet_handoff/` (standalone preprocessing, raw-tensor writer for
+`snpe-net-run`/`qnn-net-run`, and `validate.py`). `speciesnet_handoff/README.md`
+becomes the bundle's README. It needs `exports/speciesnet/` from `1-export_models.py`.
+
 ## Run order
 
 ```bash
